@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finansi — Catatan Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">₣</span> finansi</div>
+      <p class="menu-title">MENU UTAMA</p>
+      <a class="menu-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="menu-link" href="#transactions">↕ <span>Transaksi</span></a>
+      <div class="side-note"><span>✦</span><b>Kelola uangmu<br>dengan lebih baik.</b><p>Catat setiap pemasukan dan pengeluaran agar keuangan tetap teratur.</p></div>
+      <div class="profile"><div class="avatar">U</div><div><b>Pengguna</b><small>Personal account</small></div></div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar"><div><span class="muted">Workspace</span><span class="slash">/</span> Ringkasan keuangan</div><div class="date" id="today"></div></header>
+      <section class="intro">
+        <div><p class="eyebrow">FINANCIAL OVERVIEW</p><h1>Catatan Keuangan</h1><p class="muted">Pantau pemasukan dan pengeluaranmu dalam satu tempat.</p></div>
+        <button class="add-btn" id="openForm">＋ Tambah transaksi</button>
+      </section>
+
+      <section class="summary">
+        <article class="summary-card balance"><div class="card-label">Total saldo</div><div class="amount" id="balance">Rp0</div><div class="card-foot">Pemasukan dikurangi pengeluaran</div><div class="watermark">◉</div></article>
+        <article class="summary-card"><div class="card-top"><span class="card-label">Total pemasukan</span><span class="symbol income-symbol">↙</span></div><div class="amount" id="income">Rp0</div><div class="card-foot">Uang yang diterima</div></article>
+        <article class="summary-card"><div class="card-top"><span class="card-label">Total pengeluaran</span><span class="symbol expense-symbol">↗</span></div><div class="amount" id="expense">Rp0</div><div class="card-foot">Uang yang dikeluarkan</div></article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel transactions" id="transactions">
+          <div class="panel-head"><div><h2>Riwayat transaksi</h2><p class="muted">Daftar pemasukan dan pengeluaranmu.</p></div><label class="search">⌕ <input id="search" type="search" placeholder="Cari transaksi..."></label></div>
+          <div class="toolbar"><div class="filters"><button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="income">Pemasukan</button><button class="filter" data-filter="expense">Pengeluaran</button></div><span class="count" id="count">0 transaksi</span></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th>NOMINAL</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+          <div class="empty" id="empty"><div class="empty-symbol">↕</div><b>Belum ada transaksi</b><p>Mulai catat pemasukan atau pengeluaran pertamamu.</p><button class="link-btn" id="emptyAdd">＋ Tambah transaksi</button></div>
+        </section>
+        <aside class="panel tips">
+          <div class="tips-icon">✧</div><h2>Tips keuangan</h2><p>Mencatat pengeluaran kecil sekalipun bisa membantu kamu memahami ke mana uang digunakan.</p>
+          <div class="tip-line"></div><b>Tips sederhana</b><ul><li>Catat transaksi setiap hari.</li><li>Bedakan kebutuhan dan keinginan.</li><li>Usahakan sisihkan uang untuk tabungan.</li></ul>
+        </aside>
+      </section>
+      <footer>Finansi <span>•</span> Catat, pantau, dan atur keuanganmu.</footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head"><div><h2>Tambah transaksi</h2><p class="muted">Masukkan detail transaksi keuanganmu.</p></div><button class="close" id="close">×</button></div>
+      <form id="transactionForm">
+        <label>Jenis transaksi<div class="type-choice"><label><input type="radio" name="type" value="income" checked><span class="income-choice">↙ Pemasukan</span></label><label><input type="radio" name="type" value="expense"><span class="expense-choice">↗ Pengeluaran</span></label></div></label>
+        <label>Nama transaksi<input id="name" type="text" placeholder="Contoh: Gaji bulanan" required maxlength="70"></label>
+        <div class="two-cols"><label>Kategori<select id="category"><option>Gaji</option><option>Usaha</option><option>Bonus</option><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option tag="other">Tagihan</option><option>Lainnya</option></select></label><label>Tanggal<input id="date" type="date" required></label></div>
+        <label>Nominal (Rp)<input id="amount" type="number" min="1" step="1" placeholder="Contoh: 50000" required></label>
+        <div class="modal-actions"><button type="button" class="cancel" id="cancel">Batal</button><button type="submit" class="add-btn">Simpan transaksi</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
